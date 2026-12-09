@@ -131,17 +131,6 @@ test/                 node:test 测试
 
 欢迎提 Issue / PR。改动扫描或数据口径时，请先补测试。
 
-### 发布到 GitHub
-
-```bash
-git init
-git add .
-git commit -m "Initial commit"
-gh repo create claude-session-map --public --source=. --remote=origin --push
-```
-
-`package.json` 里的 repository 地址目前指向 `wenziyouxi/claude-session-map`；如果仓库名或账号不同，记得一起改掉。
-
 ## License
 
 [MIT](LICENSE)

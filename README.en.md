@@ -132,17 +132,6 @@ test/                 node:test suite
 
 Issues and PRs are welcome. If you change scanning behavior or data semantics, please add tests.
 
-### Publishing to GitHub
-
-```bash
-git init
-git add .
-git commit -m "Initial commit"
-gh repo create claude-session-map --public --source=. --remote=origin --push
-```
-
-The `repository` field in `package.json` currently points to `wenziyouxi/claude-session-map`; update it if your account or repo name differs.
-
 ## License
 
 [MIT](LICENSE)
