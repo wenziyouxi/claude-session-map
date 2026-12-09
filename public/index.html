@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude 对话地图</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">◈</div>
+      <div class="brand-text">
+        <h1>Claude 对话地图</h1>
+        <p id="subtitle">正在读取 ~/.claude/projects…</p>
+      </div>
+    </div>
+    <div class="searchbox">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" placeholder="搜索所有对话内容（至少 2 个字）" autocomplete="off">
+    </div>
+    <button id="refreshBtn" class="btn ghost" title="重新读取目录和文件状态">刷新</button>
+  </header>
+
+  <div id="scanBanner" class="scan-banner" hidden>
+    <span id="scanText">正在扫描…</span>
+    <div class="scan-bar"><i id="scanFill"></i></div>
+  </div>
+
+  <section class="stats" id="stats"></section>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <span>文件夹</span>
+        <div class="filters">
+          <label class="toggle"><input type="checkbox" id="hideSystem" checked> 隐藏系统</label>
+          <label class="toggle"><input type="checkbox" id="lostOnly"> 仅丢失</label>
+          <label class="toggle"><input type="checkbox" id="showEmpty"> 无会话</label>
+        </div>
+      </div>
+      <div class="tree" id="tree">
+        <div class="loading">正在扫描…</div>
+      </div>
+    </aside>
+
+    <section class="panel" id="panel">
+      <div class="empty" id="emptyState">
+        <div class="empty-icon">◈</div>
+        <h2>选择一个文件夹</h2>
+        <p>左侧列出本机所有出现过 Claude Code 对话的目录。点开可以查看会话、token 用量和完整对话。</p>
+      </div>
+      <div id="projectView" hidden></div>
+      <div id="transcriptView" hidden></div>
+      <div id="searchView" hidden></div>
+    </section>
+  </main>
+
+  <dialog id="relinkDialog" class="dialog">
+    <form method="dialog" id="relinkForm">
+      <h3>重新关联文件夹</h3>
+      <p id="relinkOld" class="dialog-old"></p>
+      <input id="relinkInput" list="relinkSuggestions" autocomplete="off" spellcheck="false"
+             placeholder="新的文件夹路径，例如 D:\xhs">
+      <datalist id="relinkSuggestions"></datalist>
+      <p class="dialog-hint">用于文件夹改名或移动后，把历史对话映射到新路径。别名保存在本机。</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="relinkCancel">取消</button>
+        <button type="button" class="btn" id="relinkOk">关联</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>

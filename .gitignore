@@ -1,0 +1,9 @@
+node_modules/
+.chrome-shot/
+.chrome-shot2/
+.chrome-demo/
+.demo/
+/shot-*.png
+/screenshot*.png
+server.log
+launcher.vbs

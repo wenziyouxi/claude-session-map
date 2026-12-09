@@ -1,0 +1,36 @@
+{
+  "name": "claude-session-map",
+  "version": "0.2.0",
+  "description": "本地仪表盘：查看电脑上哪些文件夹出现过 Claude Code 对话",
+  "type": "module",
+  "bin": {
+    "session-map": "bin/session-map.mjs"
+  },
+  "scripts": {
+    "start": "node bin/session-map.mjs",
+    "test": "node --test",
+    "icon": "node scripts/make-icon.mjs",
+    "shortcut": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-shortcut.ps1"
+  },
+  "keywords": [
+    "claude-code",
+    "claude",
+    "sessions",
+    "transcripts",
+    "dashboard",
+    "local-first",
+    "developer-tools"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wenziyouxi/claude-session-map.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wenziyouxi/claude-session-map/issues"
+  },
+  "homepage": "https://github.com/wenziyouxi/claude-session-map#readme"
+}
